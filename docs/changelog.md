@@ -4,6 +4,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every 
 
 ## Unreleased
 
+### App updates
+
+- **Changed:** an installed app left open no longer keeps running an old version: it checks for a new version when it comes back to the screen and reloads by itself (the FAQ answer follows). Decision #78. R59.
+
 ### Exam
 
 - **Added:** an **Exam** page in the menu to practise the theory exam: the 16 questions of `docs/FPTDAC.docx`, always in Portuguese, in a new order with the answers shuffled each time; no time limit; at the end, passed or failed (12 right, 75%), how many were wrong, a red border on the wrong ones with their right answer, and **Start again**. A FAQ entry explains it. Decision #79. R60, R61 (and R10).
