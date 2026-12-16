@@ -14,6 +14,8 @@
 
 When an iteration starts, mark it "In progress"; when it ships, mark it "Done" with the date and update `changelog.md`.
 
+Outside the iterations: the **Exam** page (2026-12-16, decision #79), practice for the theory exam with the questions of `docs/FPTDAC.docx` (`product.md` → Screens).
+
 ---
 
 ## Iteration 1 — Core app

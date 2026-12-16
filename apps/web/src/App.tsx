@@ -12,6 +12,7 @@ import { ClubsPage } from './pages/ClubsPage';
 import { CommunityPage } from './pages/CommunityPage';
 import { DashboardPage, SampleDashboardPage } from './pages/DashboardPage';
 import { EditSessionPage } from './pages/EditSessionPage';
+import { ExamPage } from './pages/ExamPage';
 import { FaqPage } from './pages/FaqPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { InactivePage } from './pages/InactivePage';
@@ -83,6 +84,7 @@ export function App({ user }: { user: CurrentUser }) {
             <Route path="history/:id" element={<EditSessionPage />} />
             <Route path="community" element={<CommunityPage homeClubId={me.homeClubId} />} />
             <Route path="clubs" element={<ClubsPage me={me} />} />
+            <Route path="exam" element={<ExamPage />} />
             <Route path="settings" element={<SettingsPage me={me} />} />
             <Route path="notifications" element={<NotificationsPage />} />
             <Route path="faq" element={<FaqPage />} />

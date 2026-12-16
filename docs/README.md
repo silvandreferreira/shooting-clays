@@ -14,5 +14,6 @@ Detailed technical documentation. Start with the root [`README.md`](../README.md
 | [observability.md](observability.md) | You look at logs, set up alerts, or an alert fired                                                                                            |
 | [decisions.md](decisions.md)         | You want to know why something was done a certain way                                                                                         |
 | [changelog.md](changelog.md)         | You want to know what changed and when                                                                                                        |
+| [FPTDAC.docx](FPTDAC.docx)           | You change the Exam questions: the source of the bank in `apps/web/src/i18n/pt-PT.ts` (in Portuguese; the right answer is always A here)      |
 
 > **Rule:** every change that affects behaviour, API, data, configuration or commands updates these files in the same branch (see `CLAUDE.md` → "Definition of done").

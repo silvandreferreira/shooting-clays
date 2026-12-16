@@ -21,6 +21,7 @@ export const en = {
     unreadBadge: (n: number) => (n === 1 ? '1 unread' : `${n} unread`),
     home: 'Shooting Clays, go to the Dashboard',
     addSession: 'Add session',
+    exam: 'Exam',
   },
   disciplines: {
     compak: 'Compak Sporting',
@@ -245,6 +246,20 @@ export const en = {
     clearCacheHelp:
       'Deletes what the app keeps on this device and loads the latest version. Your account and sessions are not touched; other devices are not affected.',
   },
+  exam: {
+    title: 'Exam',
+    intro:
+      '16 multiple-choice questions of equal value; you pass with 12 right (75%). The questions are in Portuguese, as in the exam.',
+    check: 'Check answers',
+    restart: 'Start again',
+    passed: 'Passed',
+    failed: 'Failed',
+    score: (correct: number, total: number, wrong: number) =>
+      `${correct} of ${total} right, ${wrong} wrong`,
+    rightAnswer: 'Right answer',
+    yourAnswer: 'Your answer',
+    notAnswered: 'Not answered',
+  },
   /** Each language is named in its own language, whatever the active one. */
   faq: {
     title: 'Frequently asked questions',
@@ -287,6 +302,11 @@ export const en = {
         question: 'How do I change the language?',
         answer:
           'In Settings → Language (English or Português), or on the sign-in screen. The choice is saved in your profile and follows you to other devices.',
+      },
+      exam: {
+        question: 'What is the Exam?',
+        answer:
+          'Practice for the theory exam: 16 multiple-choice questions, always in Portuguese as in the real exam, in a new order each time and with the answers shuffled. There is no time limit. You pass with 12 right (75%). At the end you see how many were wrong, which ones, and the right answer of each; Start again gives you a new exam. Results are not saved.',
       },
     },
   },
