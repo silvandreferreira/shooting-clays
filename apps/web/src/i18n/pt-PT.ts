@@ -1,4 +1,5 @@
 import type { Strings } from './en';
+import type { ExamBankQuestion } from '../lib/exam';
 
 /**
  * European Portuguese UI strings: the same keys as `en.ts` (a missing key fails the type check).
@@ -21,6 +22,7 @@ export const ptPT = {
     unreadBadge: (n: number) => `${n} por ler`,
     home: 'Shooting Clays, ir para o Painel',
     addSession: 'Adicionar sessão',
+    exam: 'Exame',
   },
   disciplines: {
     compak: 'Compak Sporting',
@@ -242,6 +244,20 @@ export const ptPT = {
     clearCacheHelp:
       'Apaga o que a app guarda neste dispositivo e carrega a versão mais recente. A conta e as sessões não são tocadas; os outros dispositivos não são afetados.',
   },
+  exam: {
+    title: 'Exame',
+    intro:
+      '16 perguntas de escolha múltipla, todas com o mesmo valor; para passar são precisas 12 certas (75%).',
+    check: 'Corrigir',
+    restart: 'Recomeçar',
+    passed: 'Aprovado',
+    failed: 'Reprovado',
+    score: (correct: number, total: number, wrong: number) =>
+      `${correct} de ${total} certas, ${wrong} ${wrong === 1 ? 'errada' : 'erradas'}`,
+    rightAnswer: 'Resposta certa',
+    yourAnswer: 'A sua resposta',
+    notAnswered: 'Sem resposta',
+  },
   faq: {
     title: 'Perguntas frequentes',
     items: {
@@ -283,6 +299,11 @@ export const ptPT = {
         question: 'Como mudo o idioma?',
         answer:
           'Nas Definições → Idioma (English ou Português), ou no ecrã de início de sessão. A escolha fica guardada no seu perfil e acompanha-o noutros dispositivos.',
+      },
+      exam: {
+        question: 'O que é o Exame?',
+        answer:
+          'Um treino para o exame teórico: 16 perguntas de escolha múltipla, sempre em português como no exame, numa ordem nova de cada vez e com as respostas baralhadas. Não há limite de tempo. Passa com 12 certas (75%). No fim vê quantas errou, quais foram e a resposta certa de cada uma; Recomeçar dá-lhe um exame novo. Os resultados não ficam guardados.',
       },
     },
   },
@@ -524,3 +545,141 @@ export const ptPT = {
   notFound: 'Página não encontrada.',
   errorBoundary: 'Algo correu mal. Recarregue a app para continuar.',
 } satisfies Strings;
+
+/**
+ * The exam bank (`docs/FPTDAC.docx`, decision #79), always shown in Portuguese. In each question the
+ * first answer is the right one; the Exam page shuffles questions and answers.
+ */
+export const examQuestions = [
+  {
+    question: 'A Licença Federativa E deve ser renovada:',
+    answers: ['Anualmente.', 'De dois em dois anos.', 'De cinco em cinco anos.', 'Mensalmente.'],
+  },
+  {
+    question: 'O que é uma arma de fogo?',
+    answers: [
+      'Uma arma portátil, com cano ou canos, concebida, apta ou suscetível de ser modificada para disparar um ou mais projéteis através da ação de uma carga propulsora combustível.',
+      'Qualquer objeto cortante utilizado na prática desportiva.',
+      'Um compartimento fixo destinado ao alojamento de munições.',
+      'Uma instalação destinada à prática de tiro.',
+    ],
+  },
+  {
+    question:
+      'Qual a lei que representa a sexta alteração à Lei n.º 5/2006, de 23 de fevereiro, que aprova o regime jurídico das armas e suas munições, transpondo a Diretiva (UE) 2017/853 do Parlamento Europeu e do Conselho, de 17 de maio de 2017?',
+    answers: [
+      'Lei n.º 50/2019, de 24 de julho',
+      'Lei n.º 50/2013, de 24 de julho',
+      'Lei n.º 113/2019, de 11 de setembro',
+      'Lei n.º 42/2006, de 25 de agosto',
+    ],
+  },
+  {
+    question: 'Numa arma de ação dupla, o disparo ocorre:',
+    answers: [
+      'Efetuando apenas a operação de acionar o gatilho.',
+      'Obrigatoriamente depois de desmontar a arma.',
+      'Apenas com duas munições na câmara.',
+      'Sem intervenção do gatilho.',
+    ],
+  },
+  {
+    question:
+      'Em qual das seguintes disciplinas podem ser apresentados dois pratos simultaneamente?',
+    answers: ['Percurso de Caça.', 'Fosso Olímpico.', 'Trap.', 'Fosso Universal'],
+  },
+  {
+    question: 'Uma arma de repetição é recarregada após cada disparo:',
+    answers: [
+      'Pela ação do atirador sobre um mecanismo.',
+      'Automaticamente, sem qualquer ação do atirador.',
+      'Por ordem do árbitro.',
+      'Apenas por pessoal da PSP.',
+    ],
+  },
+  {
+    question: 'A Licença de Tiro Desportivo é concedida por:',
+    answers: [
+      'Diretor nacional da PSP.',
+      'Qualquer clube.',
+      'O candidato.',
+      'O fabricante da arma.',
+    ],
+  },
+  {
+    question: 'Uma arma de tiro a tiro é carregada:',
+    answers: [
+      'Pela introdução manual de uma munição em cada câmara ou compartimento situado à entrada desta.',
+      'Automaticamente através de um depósito fixo.',
+      'Sem intervenção do atirador.',
+      'Exclusivamente por pessoal da Polícia de Segurança Pública.',
+    ],
+  },
+  {
+    question: 'Espingarda é:',
+    answers: [
+      'Uma arma de fogo longa com cano de alma lisa.',
+      'Uma arma curta de defesa.',
+      'Qualquer arma branca.',
+      'Uma carreira de tiro interior.',
+    ],
+  },
+  {
+    question: 'A câmara da arma é:',
+    answers: [
+      'A parte do cano onde se introduz a munição.',
+      'A parte que apoia no ombro.',
+      'O contentor amovível de munições.',
+      'O dispositivo de bloqueio externo.',
+    ],
+  },
+  {
+    question: 'Após o disparo, e à medida que a distância aumenta, a densidade da chumbada:',
+    answers: ['Diminui', 'Aumenta', 'Mantém-se', 'Concentra-se apenas no centro do alvo'],
+  },
+  {
+    question: 'O carregador é:',
+    answers: [
+      'O contentor amovível onde estão alojadas as munições.',
+      'A parte de apoio no ombro.',
+      'A boca do cano.',
+      'O local da prova prática.',
+    ],
+  },
+  {
+    question: 'A coronha destina-se a:',
+    answers: [
+      'Permitir o apoio da arma no ombro do atirador.',
+      'Obturar a extremidade do cano.',
+      'Inflamar a carga propulsora.',
+      'Armazenar documentos.',
+    ],
+  },
+  {
+    question: 'O percutor:',
+    answers: [
+      'Aciona a munição por impacto na escorva ou no fulminante.',
+      'É uma instalação de treino.',
+      'É um cofre de segurança.',
+      'É um cartão federativo.',
+    ],
+  },
+  {
+    question: 'Munição é:',
+    answers: [
+      'O cartucho completo e, quando sujeitos a autorização, os seus componentes individualmente considerados.',
+      'Apenas a coronha da arma.',
+      'A licença desportiva.',
+      'A área de segurança',
+    ],
+  },
+  {
+    question: 'Calibre da arma é:',
+    answers: [
+      'A denominação da munição para a qual a arma foi fabricada.',
+      'O número de atiradores inscritos.',
+      'O peso da coronha.',
+      'A validade da licença',
+    ],
+  },
+] satisfies ExamBankQuestion[];

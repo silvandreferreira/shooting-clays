@@ -31,6 +31,12 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
     expect(await seriousA11yViolations(page)).toEqual([]);
 
+    // Graded with no answers: every question wrong, with its right answer in green.
+    await page.goto('/app/exam');
+    await page.getByRole('button', { name: 'Check answers' }).click();
+    await expect(page.getByTestId('exam-result')).toBeVisible();
+    expect(await seriousA11yViolations(page)).toEqual([]);
+
     // An unread contact message for the admin.
     const data = { name: 'Ana', email: 'ana@example.test', message: 'Hello there!', locale: 'en' };
     expect((await request.post(`${API_URL}/api/contact`, { data })).ok()).toBe(true);
@@ -54,6 +60,7 @@ test.describe('in Portuguese', () => {
       ['/app/history', 'Histórico'],
       ['/app/community', 'Comunidade'],
       ['/app/settings', 'Definições'],
+      ['/app/exam', 'Exame'],
     ] as const) {
       await page.goto(path);
       await expect(page.getByRole('heading', { name: heading })).toBeVisible();

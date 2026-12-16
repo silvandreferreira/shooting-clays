@@ -28,6 +28,7 @@ const ICONS = {
   clubs:
     'M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5',
   bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0',
+  exam: 'M9 4H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M9 4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM9 14l2 2 4-4',
 };
 
 function Icon({ path }: { path: string }) {
@@ -95,6 +96,16 @@ function AccountMenu({ user, showSettings }: { user: CurrentUser; showSettings: 
               className="flex min-h-11 w-full items-center rounded-lg px-3 font-semibold hover:bg-surface"
             >
               {t.nav.clubs}
+            </Link>
+          )}
+          {showSettings && (
+            <Link
+              to="/exam"
+              role="menuitem"
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 w-full items-center rounded-lg px-3 font-semibold hover:bg-surface"
+            >
+              {t.nav.exam}
             </Link>
           )}
           <Link
@@ -226,6 +237,10 @@ function MobileMenu({
                   <NavLink to="/community" onClick={close} className={menuItem}>
                     <CommunityIcon />
                     {t.nav.community}
+                  </NavLink>
+                  <NavLink to="/exam" onClick={close} className={menuItem}>
+                    <Icon path={ICONS.exam} />
+                    {t.nav.exam}
                   </NavLink>
                 </>
               )}

@@ -4,6 +4,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every 
 
 ## Unreleased
 
+### Exam
+
+- **Added:** an **Exam** page in the menu to practise the theory exam: the 16 questions of `docs/FPTDAC.docx`, always in Portuguese, in a new order with the answers shuffled each time; no time limit; at the end, passed or failed (12 right, 75%), how many were wrong, a red border on the wrong ones with their right answer, and **Start again**. A FAQ entry explains it. Decision #79. R60, R61 (and R10).
+
 ### Dashboard periods
 
 - **Changed:** the Dashboard has **This month** (default), **Last month** and **This year**, like the Community; All time is gone from it. Decision #77. R1, R58.
