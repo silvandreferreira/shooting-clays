@@ -3,8 +3,6 @@ import { useT } from '../i18n';
 import { examQuestions } from '../i18n/pt-PT';
 import { buildExam, gradeExam, type ExamQuestion } from '../lib/exam';
 
-const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
-
 /**
  * Practice for the theory exam (decision #79): no time limit, graded at the end, then "Start
  * again" with questions and answers in a new order. The questions are always in Portuguese.
@@ -99,9 +97,7 @@ export function ExamPage() {
                           className="mt-1 size-5 shrink-0 accent-accent"
                         />
                         <span className="flex-1">
-                          <span lang="pt-PT">
-                            {LETTERS[i]}) {answer.text}
-                          </span>
+                          <span lang="pt-PT">{answer.text}</span>
                           {showRight && (
                             <span className="block text-sm font-semibold text-success">
                               {t.exam.rightAnswer}

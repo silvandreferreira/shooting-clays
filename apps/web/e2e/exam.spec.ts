@@ -12,9 +12,9 @@ async function questionText(question: Locator) {
   return ((await question.locator('legend').textContent()) ?? '').replace(/^\d+\.\s*/, '');
 }
 
-/** The label of an answer: its letter, its text and, once graded, what it was. */
+/** The label of an answer: its text (no letter) and, once graded, what it was. */
 const answerLabel = (question: Locator, text: string) =>
-  question.locator('label').filter({ hasText: new RegExp(`^[A-D]\\) ${escape(text)}`) });
+  question.locator('label').filter({ hasText: new RegExp(`^${escape(text)}`) });
 
 async function order(page: Page) {
   return Promise.all((await questions(page).all()).map(questionText));
@@ -31,13 +31,15 @@ test('R60: the Exam opens from the menu with the 16 questions, answers in shuffl
 
   // The questions are in Portuguese whatever the app language.
   expect((await order(page)).sort()).toEqual([...RIGHT.keys()].sort());
-  // The right answer is not always A: at least two different letters across the questions.
-  const letters = new Set<string>();
+  // Answers have no letter, and the right one is not always first.
+  await expect(page.locator('label').filter({ hasText: /^[A-D]\) / })).toHaveCount(0);
+  const positions = new Set<number>();
   for (const question of await questions(page).all()) {
-    const right = answerLabel(question, RIGHT.get(await questionText(question))!);
-    letters.add(((await right.textContent()) ?? '')[0]!);
+    const texts = await question.locator('label').allTextContents();
+    positions.add(texts.indexOf(RIGHT.get(await questionText(question))!));
   }
-  expect(letters.size).toBeGreaterThan(1);
+  expect(positions.has(-1)).toBe(false);
+  expect(positions.size).toBeGreaterThan(1);
 });
 
 test('R61: grading marks the wrong questions and their right answer; Start again shuffles', async ({
