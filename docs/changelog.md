@@ -4,6 +4,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every 
 
 ## Unreleased
 
+### Exam answers without letters
+
+- **Changed:** the Exam answers no longer start with **A)**, **B)**, …: the letters changed with every shuffle and meant nothing. R60.
+
 ### App updates
 
 - **Changed:** an installed app left open no longer keeps running an old version: it checks for a new version when it comes back to the screen and reloads by itself (the FAQ answer follows). Decision #78. R59.
