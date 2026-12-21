@@ -247,7 +247,7 @@ export const ptPT = {
   exam: {
     title: 'Exame',
     intro:
-      '16 perguntas de escolha múltipla, todas com o mesmo valor; para passar são precisas 12 certas (75%).',
+      'Treino para o exame teórico para a licença federativa: 16 perguntas de escolha múltipla, todas com o mesmo valor; para passar são precisas 12 certas (75%).',
     check: 'Corrigir',
     restart: 'Recomeçar',
     passed: 'Aprovado',
@@ -303,7 +303,7 @@ export const ptPT = {
       exam: {
         question: 'O que é o Exame?',
         answer:
-          'Um treino para o exame teórico: 16 perguntas de escolha múltipla, sempre em português como no exame, numa ordem nova de cada vez e com as respostas baralhadas. Não há limite de tempo. Passa com 12 certas (75%). No fim vê quantas errou, quais foram e a resposta certa de cada uma; Recomeçar dá-lhe um exame novo. Os resultados não ficam guardados.',
+          'Um treino para o exame teórico para a licença federativa: 16 perguntas de escolha múltipla, sempre em português como no exame, numa ordem nova de cada vez e com as respostas baralhadas. Não há limite de tempo. Passa com 12 certas (75%). No fim vê quantas errou, quais foram e a resposta certa de cada uma; Recomeçar dá-lhe um exame novo. Os resultados não ficam guardados.',
       },
     },
   },

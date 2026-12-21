@@ -249,7 +249,7 @@ export const en = {
   exam: {
     title: 'Exam',
     intro:
-      '16 multiple-choice questions of equal value; you pass with 12 right (75%). The questions are in Portuguese, as in the exam.',
+      'Practice for the theory exam for the federation licence: 16 multiple-choice questions of equal value; you pass with 12 right (75%). The questions are in Portuguese, as in the exam.',
     check: 'Check answers',
     restart: 'Start again',
     passed: 'Passed',
@@ -306,7 +306,7 @@ export const en = {
       exam: {
         question: 'What is the Exam?',
         answer:
-          'Practice for the theory exam: 16 multiple-choice questions, always in Portuguese as in the real exam, in a new order each time and with the answers shuffled. There is no time limit. You pass with 12 right (75%). At the end you see how many were wrong, which ones, and the right answer of each; Start again gives you a new exam. Results are not saved.',
+          'Practice for the theory exam for the federation licence: 16 multiple-choice questions, always in Portuguese as in the real exam, in a new order each time and with the answers shuffled. There is no time limit. You pass with 12 right (75%). At the end you see how many were wrong, which ones, and the right answer of each; Start again gives you a new exam. Results are not saved.',
       },
     },
   },

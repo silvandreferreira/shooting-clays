@@ -4,6 +4,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Every 
 
 ## Unreleased
 
+### Exam: federation licence
+
+- **Changed:** the Exam page and its FAQ answer say it is practice for the theory exam **for the federation licence** (pt-PT: _para a licença federativa_). R60.
+
 ### Exam answers without letters
 
 - **Changed:** the Exam answers no longer start with **A)**, **B)**, …: the letters changed with every shuffle and meant nothing. R60.
