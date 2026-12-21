@@ -27,6 +27,7 @@ test('R60: the Exam opens from the menu with the 16 questions, answers in shuffl
   await openAccountMenu(page);
   await accountItem(page, 'Exam').click();
   await expect(page.getByRole('heading', { name: 'Exam' })).toBeVisible();
+  await expect(page.getByText('theory exam for the federation licence')).toBeVisible();
   await expect(questions(page)).toHaveCount(16);
 
   // The questions are in Portuguese whatever the app language.
